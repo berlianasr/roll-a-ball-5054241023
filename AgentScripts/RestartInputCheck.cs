@@ -1,0 +1,10 @@
+﻿using UnityEngine;
+using UnityEngine.UI;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.LowLevel;
+GameManager.Instance.Collect();
+string before = GameObject.Find("Score").GetComponent<Text>().text;
+Keyboard keyboard = Keyboard.current;
+InputSystem.QueueStateEvent(keyboard, new KeyboardState(Key.R));
+InputSystem.Update();
+return new { ScoreBeforeRestart = before, RPressedThisFrame = keyboard.rKey.wasPressedThisFrame };
