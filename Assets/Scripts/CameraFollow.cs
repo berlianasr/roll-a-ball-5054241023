@@ -11,6 +11,11 @@ public class CameraFollow : MonoBehaviour
         target = followTarget;
     }
 
+    public void SetOffset(Vector3 followOffset)
+    {
+        offset = followOffset;
+    }
+
     private void LateUpdate()
     {
         if (target == null) return;
